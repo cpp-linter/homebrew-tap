@@ -1,20 +1,20 @@
 class ClangQuery < Formula
   desc "Static binary for clang-query"
   homepage "https://github.com/cpp-linter/clang-tools-static-binaries"
-  version "23.1.6"
+  version "23.1.6-2"
 
   on_arm do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.6/clang-query-23_macos-arm64"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.6-2/clang-query-23_macos-arm64"
     sha256 "7b904d013ad8dee67491552514a536096b1c61358b3d51b5b98db19af58c9c84"
   end
 
   on_intel do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.6/clang-query-23_macos-amd64"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.6-2/clang-query-23_macos-amd64"
     sha256 "5127604a1954a02d76fa048886a9b7653083b6470fb862b07dea14840bf3d8a3"
   end
 
   resource "clang-resource-headers" do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.6/clang-resource-headers-23.tar.gz"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.6-2/clang-resource-headers-23.tar.gz"
     sha256 "24e42ca18012fcd9e714c6eb5310fed870138dc48578121dc1282e27b43015ac"
   end
 
