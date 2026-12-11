@@ -1,16 +1,16 @@
 class ClangFormat < Formula
   desc "Static binary for clang-format"
   homepage "https://github.com/cpp-linter/clang-tools-static-binaries"
-  version "23.1.6-2"
+  version "23.1.7"
 
   on_arm do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.6-2/clang-format-23_macos-arm64"
-    sha256 "6cf74fa5a19e32ba595e0d457c94f4f1f7732838bb22d7fec478bea2b3869eda"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-format-23_macos-arm64"
+    sha256 "00d45185d45d44a9d1ad8d3efa31033856309a20b9552cb350e13b35704f2a8b"
   end
 
   on_intel do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.6-2/clang-format-23_macos-amd64"
-    sha256 "663c04bbeec7805a696853a731d4081a3080c2a53b2dd3343c42f718a4750c7b"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-format-23_macos-amd64"
+    sha256 "4ed41cf17aaae2a8770eff044826979da82347be74736ef696efa46c9987d886"
   end
 
   def install
