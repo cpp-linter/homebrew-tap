@@ -1,20 +1,20 @@
 class ClangQueryAT20 < Formula
   desc "Static binary for clang-query"
   homepage "https://github.com/cpp-linter/clang-tools-static-binaries"
-  version "20.1.8-3"
+  version "20.1.8-4"
 
   on_arm do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-20.1.8-3/clang-query-20_macos-arm64"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-20.1.8-4/clang-query-20_macos-arm64"
     sha256 "4ab9e9b58cd11ff4b2a1405b4a046f9c90fe9aa14b461cbdbefc165e6533edf7"
   end
 
   on_intel do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-20.1.8-3/clang-query-20_macos-amd64"
-    sha256 "bb71c3b714fc10003bdf275842a34a6469299e90247e158ed5d28c40de5a6953"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-20.1.8-4/clang-query-20_macos-amd64"
+    sha256 "86744aca2675ed7b4a8adcaa637347863bcbb54fefb385b48d043100a613b3df"
   end
 
   resource "clang-resource-headers" do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-20.1.8-3/clang-resource-headers-20.tar.gz"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-20.1.8-4/clang-resource-headers-20.tar.gz"
     sha256 "e65fc66e4c1e2a3e283c4a51e7158f866c368c5bb80688b077d259dc41af22be"
   end
 

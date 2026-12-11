@@ -1,16 +1,16 @@
 class ClangScanDepsAT22 < Formula
   desc "Static binary for clang-scan-deps"
   homepage "https://github.com/cpp-linter/clang-tools-static-binaries"
-  version "22.1.8-5"
+  version "22.1.8-6"
 
   on_arm do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-22.1.8-5/clang-scan-deps-22_macos-arm64"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-22.1.8-6/clang-scan-deps-22_macos-arm64"
     sha256 "fe22eb398ab79770c375ccd9ca770c7b7bff4dbd023dbf2ff4560ed613d0c872"
   end
 
   on_intel do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-22.1.8-5/clang-scan-deps-22_macos-amd64"
-    sha256 "d74de32f7ed031d47eeb8a3ca8f62f1257e40942992882713ee4b42889ec6a9c"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-22.1.8-6/clang-scan-deps-22_macos-amd64"
+    sha256 "5be77a95a1418a2e5f3358823ea364b2467b2f6a0ad70a693ce8dcb1a556d10d"
   end
 
   def install

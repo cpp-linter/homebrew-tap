@@ -1,20 +1,20 @@
 class ClangTidyAT21 < Formula
   desc "Static binary for clang-tidy"
   homepage "https://github.com/cpp-linter/clang-tools-static-binaries"
-  version "21.1.8-3"
+  version "21.1.8-4"
 
   on_arm do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-21.1.8-3/clang-tidy-21_macos-arm64"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-21.1.8-4/clang-tidy-21_macos-arm64"
     sha256 "ad02550e615d4690ce80facff6a7d10be072208a8177de220abbc6f484e7088c"
   end
 
   on_intel do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-21.1.8-3/clang-tidy-21_macos-amd64"
-    sha256 "3424b4db0921471cbd5f56c834f9ea0bb9a6f6a946ecfa96c9147bba8ead935a"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-21.1.8-4/clang-tidy-21_macos-amd64"
+    sha256 "1803fe3fa6b2c6cdb4d694551d41055a9e1db64e64e04cf6f391c71b04ce3f6b"
   end
 
   resource "clang-resource-headers" do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-21.1.8-3/clang-resource-headers-21.tar.gz"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-21.1.8-4/clang-resource-headers-21.tar.gz"
     sha256 "756c8264072f48f07c31d99ae8450faa76ee5e620e023856e158bffe2d2a8014"
   end
 
