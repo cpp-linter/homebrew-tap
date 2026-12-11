@@ -1,5 +1,15 @@
 name: Update Formula
 
+# Regenerates Formula/*.rb from the static binaries' index.json and opens a
+# pull request with the result.
+#
+# With the cpp-linter-publisher GitHub App (the org's RELEASE_APP_CLIENT_ID
+# variable and RELEASE_APP_PRIVATE_KEY secret), the App opens the pull request,
+# so the Test workflow runs on it without waiting for a person to approve the
+# run, and turns on auto-merge: once the required check "All builds pass"
+# passes, the pull request merges. Without the App, the pull request says what
+# to do by hand.
+
 on:
   repository_dispatch:
     types: [new-release]
@@ -12,7 +22,9 @@ permissions: {}
 
 jobs:
   update:
-    runs-on: macos-latest
+    # The update script is plain Python; macOS runners are kept for the tests.
+    runs-on: ubuntu-latest
+    if: github.repository_owner == 'cpp-linter'
     permissions:
       # push the update branch and open the pull request
       contents: write
@@ -37,22 +49,70 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # The App's token makes GitHub start the tests on the pull request, and
+      # lets auto-merge merge it as the App.
+      - name: Get a cpp-linter-publisher token
+        id: app
+        if: steps.changes.outputs.changed == 'true' && vars.RELEASE_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write # push the branch, merge
+          permission-pull-requests: write # open the pull request, turn on auto-merge
+
+      - name: Write the pull request body
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          APP: ${{ steps.app.outputs.token != '' }}
+        run: |
+          {
+            echo "Automated update of Homebrew formulae from the"
+            echo "[clang-tools-static-binaries index](https://cpp-linter.github.io/clang-tools-static-binaries/),"
+            echo "which lists one release per LLVM version."
+            echo
+            echo '- Regenerated `Formula/*.rb` with the URLs of each version'"'"'s release and their SHA-256 checksums.'
+            echo
+            if [ "$APP" = true ]; then
+              echo 'The tests install every formula on macOS. If `main` requires the "All builds pass" check, this pull request merges itself when it passes.'
+            else
+              echo "GitHub does not start CI on a pull request that a workflow opened. Approve the workflow runs, or close and reopen this pull request, to test the formulae before merging."
+            fi
+          } > "$RUNNER_TEMP/body.md"
+
       - name: Create Pull Request
+        id: pr
         if: steps.changes.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.app.outputs.token || github.token }}
+          sign-commits: true
           commit-message: "chore: update formulae from index.json"
           branch: auto-update-formulae
           delete-branch: true
           title: "chore: update formulae from index.json"
-          body: |
-            Automated update of Homebrew formulae from the
-            [clang-tools-static-binaries index](https://cpp-linter.github.io/clang-tools-static-binaries/),
-            which lists one release per LLVM version.
-
-            - Regenerated `Formula/*.rb` with the URLs of each version's release and their SHA-256 checksums.
+          body-path: ${{ runner.temp }}/body.md
           labels: |
             automated
           assignees: |
             ${{ github.actor }}
+
+      # Auto-merge waits for the checks that the branch rules require, so it
+      # is turned on only when main requires "All builds pass": otherwise it
+      # could merge before the formulae have been tested.
+      - name: Turn on auto-merge
+        if: steps.app.outputs.token != '' && steps.pr.outputs.pull-request-number != ''
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+          CHECK: All builds pass
+        run: |
+          required=$(gh api "repos/$GH_REPO/rules/branches/$BRANCH" | jq --arg check "$CHECK" \
+            '[.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context] | index($check) != null')
+          if [ "$required" != true ]; then
+            echo "::warning::$BRANCH does not require the \"$CHECK\" check, so auto-merge stays off: merge #$PR by hand when the tests pass, or require the check in a ruleset."
+            exit 0
+          fi
+          gh pr merge "$PR" --auto --squash

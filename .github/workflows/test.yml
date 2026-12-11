@@ -1,10 +1,9 @@
 name: Test
 
 on:
+  # Every pull request, so that the required check "All builds pass" always
+  # reports. The macOS tests run only when a formula or this workflow changed.
   pull_request:
-    paths:
-      - 'Formula/*.rb'
-      - '.github/workflows/test.yml'
   push:
     branches: [main]
     paths:
@@ -19,9 +18,46 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test-combined:
-    name: Test clang-tools (combined) on ${{ matrix.os }}
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      formulae: ${{ steps.diff.outputs.formulae }}
+    steps:
+      - name: Look for changed formulae
+        id: diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "$EVENT" != pull_request ]; then
+            echo "formulae=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files=""
+          for page in $(seq 1 30); do
+            batch=$(gh api "repos/$GH_REPO/pulls/$PR/files?per_page=100&page=$page" --jq '.[].filename')
+            [ -n "$batch" ] || break
+            files+="$batch"$'\n'
+          done
+          if grep -qE '^(Formula/.*\.rb|\.github/workflows/test\.yml)$' <<< "$files"; then
+            echo "formulae=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "formulae=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  # One job per macOS runner: macOS runners are scarce, and a job that waits
+  # too long for one is cancelled, so the tests ask for as few as they can.
+  test:
+    name: Test on ${{ matrix.os }}
+    needs: changes
+    if: needs.changes.outputs.formulae == 'true'
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     permissions:
       contents: read
     strategy:
@@ -53,50 +89,51 @@ jobs:
         run: brew test clang-tools
         timeout-minutes: 5
 
-  test-individual:
-    name: Test ${{ matrix.formula }} on ${{ matrix.os }}
-    needs: test-combined
-    runs-on: ${{ matrix.os }}
-    permissions:
-      contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - macos-15
-          - macos-latest
-          - macos-15-intel
-        formula:
-          # These three get clang's builtin headers and a script that sets
-          # SDKROOT. clang-tidy@19 is the oldest version (MIN_VERSION in
-          # scripts/update-formula.py) and checks the headers of an old release.
-          - clang-tidy
-          - clang-tidy@19
-          - clang-query
-          - clang-include-cleaner
-          - llvm-cov
-          - llvm-profdata
-          - llvm-symbolizer
-          - clang-scan-deps
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - name: Uninstall clang-tools
+        run: brew uninstall clang-tools
 
-      - name: Tap and trust local repository
+      # One formula at a time. clang-tidy, clang-query and clang-include-cleaner
+      # get clang's builtin headers and a script that sets SDKROOT.
+      # clang-tidy@19 is the oldest version (MIN_VERSION in
+      # scripts/update-formula.py) and checks the headers of an old release.
+      - name: Test each formula (on ${{ matrix.arch }})
         run: |
-          brew untap cpp-linter/homebrew-tap 2>/dev/null || true
-          brew tap cpp-linter/homebrew-tap "$PWD"
-          brew trust cpp-linter/tap
+          failed=()
+          for formula in clang-tidy clang-tidy@19 clang-query clang-include-cleaner \
+              llvm-cov llvm-profdata llvm-symbolizer clang-scan-deps; do
+            echo "::group::$formula"
+            if brew install "$formula" && brew test "$formula"; then
+              brew uninstall "$formula"
+            else
+              echo "::error::$formula failed"
+              failed+=("$formula")
+              brew uninstall "$formula" 2>/dev/null || true
+            fi
+            echo "::endgroup::"
+          done
+          if [ ${#failed[@]} -gt 0 ]; then
+            echo "Failed: ${failed[*]}"
+            exit 1
+          fi
 
-      - name: Install ${{ matrix.formula }}
-        run: brew install "$FORMULA"
+  all-pass:
+    # The one check that the branch rules require, so that a pull request from
+    # the Update Formula workflow can merge itself once every test passed. It
+    # passes when no formula changed.
+    name: All builds pass
+    needs: [changes, test]
+    if: always()
+    permissions: {}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the tests
         env:
-          FORMULA: ${{ matrix.formula }}
-        timeout-minutes: 10
-
-      - name: Test ${{ matrix.formula }}
-        run: brew test "$FORMULA"
-        env:
-          FORMULA: ${{ matrix.formula }}
-        timeout-minutes: 5
+          CHANGES: ${{ needs.changes.result }}
+          TEST: ${{ needs.test.result }}
+        run: |
+          echo "changes: $CHANGES, test: $TEST"
+          [ "$CHANGES" = success ] || exit 1
+          case "$TEST" in
+            success|skipped) ;;
+            *) exit 1 ;;
+          esac
