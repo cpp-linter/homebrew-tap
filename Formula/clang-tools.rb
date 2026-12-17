@@ -1,102 +1,102 @@
 class ClangTools < Formula
   desc "Static binaries for clang-format, clang-tidy, clang-query, clang-apply-replacements, clang-include-cleaner, llvm-cov, llvm-profdata, llvm-symbolizer, and clang-scan-deps"
   homepage "https://github.com/cpp-linter/clang-tools-static-binaries"
-  version "23.1.7"
+  version "23.1.8"
 
   on_arm do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-format-23_macos-arm64"
-    sha256 "00d45185d45d44a9d1ad8d3efa31033856309a20b9552cb350e13b35704f2a8b"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-format-23_macos-arm64"
+    sha256 "9be81a58910e58e5ecb3e2424bd2158345b785f7b7ed0b4bce4c4bd9d7ddda23"
 
     resource "clang-tidy" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-tidy-23_macos-arm64"
-      sha256 "e24409361c294e7c8930bf900e6e0145ac47b7f518ae56fc169345bc4275e4ee"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-tidy-23_macos-arm64"
+      sha256 "cc022c5761d805bf2f84d44b60a0b2ecda059e26126663f2142681b38b8c24bc"
     end
 
     resource "clang-query" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-query-23_macos-arm64"
-      sha256 "57040c1d3dba2f45505545815ee3a42a000970f4c53e8ad28581cd11b4f97d77"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-query-23_macos-arm64"
+      sha256 "9673116c3f22e166d82d82168b5302e76cf72bc9f75184cefdf71155275a8d76"
     end
 
     resource "clang-apply-replacements" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-apply-replacements-23_macos-arm64"
-      sha256 "57946ba52dbe1220b74dd93857bf3d1afcbc6e6d4eaad6e26b997cdab755ed16"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-apply-replacements-23_macos-arm64"
+      sha256 "ae94a8c7c71215feafe37fb7f1b983416442328a75b57d83758d2901b8867bf9"
     end
 
     resource "clang-include-cleaner" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-include-cleaner-23_macos-arm64"
-      sha256 "7da996d0e07dcda77abe6780f31b4beceab7841e5e9a8cf3378d2c0c42c2b11c"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-include-cleaner-23_macos-arm64"
+      sha256 "896359231bc4e59db04bdf39d461e80caa5ae9e2c958418cfe80f58d374208a9"
     end
 
     resource "llvm-cov" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/llvm-cov-23_macos-arm64"
-      sha256 "a296079a7ebaef8691e514ca85e662ef7593bc1e70ccc445808d051e2f7e348f"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/llvm-cov-23_macos-arm64"
+      sha256 "b1e95f191de04e64a6d401a45812b32b02ddff81ac21144e8f7d51169a95bb68"
     end
 
     resource "llvm-profdata" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/llvm-profdata-23_macos-arm64"
-      sha256 "bb22bef8d3502ff3b4ee159ebc27d7596aa9657d84a305c02c7ba004ea0a0b31"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/llvm-profdata-23_macos-arm64"
+      sha256 "71ca96e94b80bfea50d8976988444cefc9eb369e2f29228aaf92cde933bd581d"
     end
 
     resource "llvm-symbolizer" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/llvm-symbolizer-23_macos-arm64"
-      sha256 "d4f4eee4e97014ae0332e408f3679ac04061d1c5a9570a8821bf485c7721592a"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/llvm-symbolizer-23_macos-arm64"
+      sha256 "e019a029a9b4019125e0d864c0fbd0f835b5f40917419c4a75833dfd59fb6e03"
     end
 
     resource "clang-scan-deps" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-scan-deps-23_macos-arm64"
-      sha256 "53bb893473351d1d2f37408726f5a5be5717d14fec49fa2354688211fe7b4f16"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-scan-deps-23_macos-arm64"
+      sha256 "64cba5004d8503fa71d1ce05688d97cb8ba67ffef4ef5edc1d222516487236e9"
     end
 
   end
 
   on_intel do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-format-23_macos-amd64"
-    sha256 "4ed41cf17aaae2a8770eff044826979da82347be74736ef696efa46c9987d886"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-format-23_macos-amd64"
+    sha256 "aba9e164707239b9d276138d7c809c2157e983e16cf02718fe03813e9b32a082"
 
     resource "clang-tidy" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-tidy-23_macos-amd64"
-      sha256 "46d3fe2352a6394499eac4ad7adb208e2ce281cedf9cb75456dba74cb8d0c100"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-tidy-23_macos-amd64"
+      sha256 "d9a010707688bd8cf32e20d6af9997797530fd04ff1f424f729e609d17f251fd"
     end
 
     resource "clang-query" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-query-23_macos-amd64"
-      sha256 "e4d035c7a28fe549f1db4298e0b354d99a0af7538efc6554a5a739215789754d"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-query-23_macos-amd64"
+      sha256 "916da223cbd42f3b8f30868c6fe6df790f952d13d155dc3de657726ffefd90b9"
     end
 
     resource "clang-apply-replacements" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-apply-replacements-23_macos-amd64"
-      sha256 "dd126983b4d05c2661886f5e07445ea7db46bbc979ef9b617f2e36f556deff1f"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-apply-replacements-23_macos-amd64"
+      sha256 "d6d2bb6d19ee391133540079d45f5a318fbf323c6c20d6ecde9d58686b2d6a6f"
     end
 
     resource "clang-include-cleaner" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-include-cleaner-23_macos-amd64"
-      sha256 "d27b4637fdd7dec5c4806225aaa94ef775f8324f5a100752cd24dfc8eae00fc8"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-include-cleaner-23_macos-amd64"
+      sha256 "bfdb1ac32246edf1db076f8974762a8f51f8ad390a2b3c9a1e57ece5451ad148"
     end
 
     resource "llvm-cov" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/llvm-cov-23_macos-amd64"
-      sha256 "2bb30fa9355fd35a45acf7e1743b6760e86ed6233101b95046819e6ae4fa9606"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/llvm-cov-23_macos-amd64"
+      sha256 "ebc42eef7359d156407d45c6342768ee0cb37a11bf00816df0b84237cd8298f0"
     end
 
     resource "llvm-profdata" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/llvm-profdata-23_macos-amd64"
-      sha256 "3f80b81edd4b88c8cd428c4416f17658cabc6fc1bd3844d5f36d27658d575dba"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/llvm-profdata-23_macos-amd64"
+      sha256 "6696624c593c0a105e3f2b8dec07acce682a747f1e6443cad81285084eb05ab7"
     end
 
     resource "llvm-symbolizer" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/llvm-symbolizer-23_macos-amd64"
-      sha256 "1b7ff8289e37d6c7e1ff7c5536a0bc98ea67864243e9c9d1453c4363a331140c"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/llvm-symbolizer-23_macos-amd64"
+      sha256 "3981d0943b86e478e95b889125b34288e3b35d941a95dab2607d41b7f1805a0a"
     end
 
     resource "clang-scan-deps" do
-      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-scan-deps-23_macos-amd64"
-      sha256 "9273c088d40711d9c1a84b8ad7992ef932b31adc0b15d2900764c13bd7fc2262"
+      url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-scan-deps-23_macos-amd64"
+      sha256 "43e8d58305c18d210e5d1092dd77e5a9eabcbe66d35af59af5760677905e1447"
     end
 
   end
 
   resource "clang-resource-headers" do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-resource-headers-23.tar.gz"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-resource-headers-23.tar.gz"
     sha256 "13b17cbe8601947dc21982f9d1e4958261d6f746ff944a1252f34f16031e920b"
   end
 

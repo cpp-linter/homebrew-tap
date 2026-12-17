@@ -1,16 +1,16 @@
 class LlvmCov < Formula
   desc "Static binary for llvm-cov"
   homepage "https://github.com/cpp-linter/clang-tools-static-binaries"
-  version "23.1.7"
+  version "23.1.8"
 
   on_arm do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/llvm-cov-23_macos-arm64"
-    sha256 "a296079a7ebaef8691e514ca85e662ef7593bc1e70ccc445808d051e2f7e348f"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/llvm-cov-23_macos-arm64"
+    sha256 "b1e95f191de04e64a6d401a45812b32b02ddff81ac21144e8f7d51169a95bb68"
   end
 
   on_intel do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/llvm-cov-23_macos-amd64"
-    sha256 "2bb30fa9355fd35a45acf7e1743b6760e86ed6233101b95046819e6ae4fa9606"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/llvm-cov-23_macos-amd64"
+    sha256 "ebc42eef7359d156407d45c6342768ee0cb37a11bf00816df0b84237cd8298f0"
   end
 
   def install

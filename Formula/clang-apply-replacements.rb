@@ -1,16 +1,16 @@
 class ClangApplyReplacements < Formula
   desc "Static binary for clang-apply-replacements"
   homepage "https://github.com/cpp-linter/clang-tools-static-binaries"
-  version "23.1.7"
+  version "23.1.8"
 
   on_arm do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-apply-replacements-23_macos-arm64"
-    sha256 "57946ba52dbe1220b74dd93857bf3d1afcbc6e6d4eaad6e26b997cdab755ed16"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-apply-replacements-23_macos-arm64"
+    sha256 "ae94a8c7c71215feafe37fb7f1b983416442328a75b57d83758d2901b8867bf9"
   end
 
   on_intel do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-apply-replacements-23_macos-amd64"
-    sha256 "dd126983b4d05c2661886f5e07445ea7db46bbc979ef9b617f2e36f556deff1f"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-apply-replacements-23_macos-amd64"
+    sha256 "d6d2bb6d19ee391133540079d45f5a318fbf323c6c20d6ecde9d58686b2d6a6f"
   end
 
   def install
