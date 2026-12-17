@@ -1,20 +1,20 @@
 class ClangIncludeCleaner < Formula
   desc "Static binary for clang-include-cleaner"
   homepage "https://github.com/cpp-linter/clang-tools-static-binaries"
-  version "23.1.7"
+  version "23.1.8"
 
   on_arm do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-include-cleaner-23_macos-arm64"
-    sha256 "7da996d0e07dcda77abe6780f31b4beceab7841e5e9a8cf3378d2c0c42c2b11c"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-include-cleaner-23_macos-arm64"
+    sha256 "896359231bc4e59db04bdf39d461e80caa5ae9e2c958418cfe80f58d374208a9"
   end
 
   on_intel do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-include-cleaner-23_macos-amd64"
-    sha256 "d27b4637fdd7dec5c4806225aaa94ef775f8324f5a100752cd24dfc8eae00fc8"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-include-cleaner-23_macos-amd64"
+    sha256 "bfdb1ac32246edf1db076f8974762a8f51f8ad390a2b3c9a1e57ece5451ad148"
   end
 
   resource "clang-resource-headers" do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-resource-headers-23.tar.gz"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-resource-headers-23.tar.gz"
     sha256 "13b17cbe8601947dc21982f9d1e4958261d6f746ff944a1252f34f16031e920b"
   end
 

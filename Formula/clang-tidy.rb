@@ -1,20 +1,20 @@
 class ClangTidy < Formula
   desc "Static binary for clang-tidy"
   homepage "https://github.com/cpp-linter/clang-tools-static-binaries"
-  version "23.1.7"
+  version "23.1.8"
 
   on_arm do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-tidy-23_macos-arm64"
-    sha256 "e24409361c294e7c8930bf900e6e0145ac47b7f518ae56fc169345bc4275e4ee"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-tidy-23_macos-arm64"
+    sha256 "cc022c5761d805bf2f84d44b60a0b2ecda059e26126663f2142681b38b8c24bc"
   end
 
   on_intel do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-tidy-23_macos-amd64"
-    sha256 "46d3fe2352a6394499eac4ad7adb208e2ce281cedf9cb75456dba74cb8d0c100"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-tidy-23_macos-amd64"
+    sha256 "d9a010707688bd8cf32e20d6af9997797530fd04ff1f424f729e609d17f251fd"
   end
 
   resource "clang-resource-headers" do
-    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.7/clang-resource-headers-23.tar.gz"
+    url "https://github.com/cpp-linter/clang-tools-static-binaries/releases/download/llvm-23.1.8/clang-resource-headers-23.tar.gz"
     sha256 "13b17cbe8601947dc21982f9d1e4958261d6f746ff944a1252f34f16031e920b"
   end
 
